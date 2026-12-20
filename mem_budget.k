@@ -1,7 +1,7 @@
 namespace mem_budget;
 
 import std;
-import .internal.core;
+import .internal.mem_budget_core;
 
 struct Budget {
     limit:        i64 = 64,
@@ -26,15 +26,15 @@ fn budget_diagnostic(rc: i64) -> const u8[:] {
 
 fn reserve_bytes(b: Budget&, bytes: i64) -> ReserveResult {
     if b.limit <= 0 || b.used < 0 || b.used > b.limit || bytes <= 0 {
-        return ReserveResult { ok: false, rc: 1, used_after: b.used, remaining: core::headroom(b.limit, b.used) };
+        return ReserveResult { ok: false, rc: 1, used_after: b.used, remaining: mem_budget_core::headroom(b.limit, b.used) };
     }
     if bytes > b.limit - b.used {
-        return ReserveResult { ok: false, rc: 2, used_after: b.used, remaining: core::headroom(b.limit, b.used) };
+        return ReserveResult { ok: false, rc: 2, used_after: b.used, remaining: mem_budget_core::headroom(b.limit, b.used) };
     }
     b.used += bytes;
     b.peak = max(b.peak, b.used);
     b.reservations += 1;
-    return ReserveResult { ok: true, rc: 0, used_after: b.used, remaining: core::headroom(b.limit, b.used) };
+    return ReserveResult { ok: true, rc: 0, used_after: b.used, remaining: mem_budget_core::headroom(b.limit, b.used) };
 }
 
 fn release_bytes(b: Budget&, bytes: i64) -> i64 {

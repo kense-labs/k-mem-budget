@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_budget_core;
 
 import std;
 
