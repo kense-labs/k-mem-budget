@@ -1,6 +1,6 @@
 package {
     name = "mem_budget"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1004 K 内存预算跟踪 (系统互操作 / 内存管理)"
