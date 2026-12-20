@@ -1,6 +1,6 @@
 # k-mem-budget
 
-K1004 · 内存预算跟踪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1004 · 内存预算跟踪 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 内存预算跟踪器，强制单次预留与累计占用不超过硬上限，记录峰值并拒绝超额释放。
 
@@ -11,7 +11,7 @@ K1004 · 内存预算跟踪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mem_budget;`：
 
 ```sh
-k add kense-labs/k-mem-budget --version "^0.1.0"
+k add kense-labs/k-mem-budget --version "^0.1.1"
 k lock
 k audit
 ```
