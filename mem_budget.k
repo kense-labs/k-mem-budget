@@ -17,14 +17,14 @@ struct ReserveResult {
     remaining:  i64  = 0,
 }
 
-fn budget_diagnostic(rc: i64) -> const u8[:] {
+inline fn budget_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid budget or request bytes"; }
     if rc == 2 { return "memory budget exceeded"; }
     return "release exceeds active usage";
 }
 
-fn reserve_bytes(b: Budget&, bytes: i64) -> ReserveResult {
+inline fn reserve_bytes(b: Budget&, bytes: i64) -> ReserveResult {
     if b.limit <= 0 || b.used < 0 || b.used > b.limit || bytes <= 0 {
         return ReserveResult { ok: false, rc: 1, used_after: b.used, remaining: mem_budget_core::headroom(b.limit, b.used) };
     }
@@ -37,7 +37,7 @@ fn reserve_bytes(b: Budget&, bytes: i64) -> ReserveResult {
     return ReserveResult { ok: true, rc: 0, used_after: b.used, remaining: mem_budget_core::headroom(b.limit, b.used) };
 }
 
-fn release_bytes(b: Budget&, bytes: i64) -> i64 {
+inline fn release_bytes(b: Budget&, bytes: i64) -> i64 {
     if bytes <= 0 { return 1; }
     if bytes > b.used { return 3; }
     b.used -= bytes;
